@@ -68,6 +68,88 @@ let userAnswers = [];
 let examHistory = JSON.parse(localStorage.getItem('examHistory')) || [];
 let failedQuestionsMap = JSON.parse(localStorage.getItem('failedQuestionsMap')) || {};
 let currentStreak = 0;
+let studyProfile = JSON.parse(localStorage.getItem('studyProfile')) || {
+  xp: 0, totalAnswered: 0, totalCorrect: 0, dailyAnswers: {},
+  studyDays: [], moduleStats: {}, achievements: []
+};
+
+const DAILY_GOAL = 20;
+const ACHIEVEMENTS = [
+  { id: 'first_step', icon: '🌱', title: 'Primer paso', test: p => p.totalAnswered >= 1 },
+  { id: 'focused_25', icon: '🎯', title: '25 respuestas', test: p => p.totalAnswered >= 25 },
+  { id: 'century', icon: '💯', title: 'Centurión', test: p => p.totalAnswered >= 100 },
+  { id: 'on_fire', icon: '🔥', title: 'Racha de 5', test: () => currentStreak >= 5 },
+  { id: 'exam_ready', icon: '🏆', title: 'Examen listo', test: (p, context) => context.score >= 80 },
+];
+
+function todayKey() {
+  return new Date().toLocaleDateString('en-CA');
+}
+
+function saveStudyProfile() {
+  localStorage.setItem('studyProfile', JSON.stringify(studyProfile));
+}
+
+function getStudyStreak() {
+  const days = new Set(studyProfile.studyDays || []);
+  let streak = 0;
+  const cursor = new Date();
+  while (days.has(cursor.toLocaleDateString('en-CA'))) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+function getLevelInfo() {
+  return { level: Math.floor(studyProfile.xp / 250) + 1, inLevel: studyProfile.xp % 250, next: 250 };
+}
+
+function unlockAchievements(context = {}) {
+  const newItems = [];
+  ACHIEVEMENTS.forEach(achievement => {
+    if (!studyProfile.achievements.includes(achievement.id) && achievement.test(studyProfile, context)) {
+      studyProfile.achievements.push(achievement.id);
+      studyProfile.xp += 50;
+      newItems.push(achievement);
+    }
+  });
+  return newItems;
+}
+
+function showAchievementToast(achievement) {
+  const toast = document.createElement('div');
+  toast.className = 'achievement-toast';
+  toast.innerHTML = `<span>${achievement.icon}</span><div><small>LOGRO DESBLOQUEADO</small><strong>${achievement.title}</strong><em>+50 XP</em></div>`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.classList.add('visible'), 30);
+  setTimeout(() => {
+    toast.classList.remove('visible');
+    setTimeout(() => toast.remove(), 350);
+  }, 3200);
+}
+
+function recordStudyAnswer(question, isCorrect, silent = false, trackErrors = true) {
+  const day = todayKey();
+  studyProfile.totalAnswered++;
+  if (isCorrect) studyProfile.totalCorrect++;
+  studyProfile.xp += isCorrect ? 12 : 4;
+  studyProfile.dailyAnswers[day] = (studyProfile.dailyAnswers[day] || 0) + 1;
+  if (!studyProfile.studyDays.includes(day)) studyProfile.studyDays.push(day);
+  const module = question.module || 'Otros';
+  if (!studyProfile.moduleStats[module]) studyProfile.moduleStats[module] = { correct: 0, total: 0 };
+  studyProfile.moduleStats[module].total++;
+  if (isCorrect) studyProfile.moduleStats[module].correct++;
+  if (trackErrors) {
+    if (isCorrect) delete failedQuestionsMap[question.id];
+    else failedQuestionsMap[question.id] = (failedQuestionsMap[question.id] || 0) + 1;
+    localStorage.setItem('failedQuestionsMap', JSON.stringify(failedQuestionsMap));
+  }
+  const unlocked = unlockAchievements();
+  saveStudyProfile();
+  if (!silent && unlocked.length) showAchievementToast(unlocked[0]);
+  return unlocked;
+}
 
 function saveActiveExam(titleContext) {
   if (currentQuestions.length === 0) return;
@@ -180,14 +262,56 @@ function showMainMenu() {
   stopTimer();
   const appDiv = document.getElementById('app');
   appDiv.innerHTML = '';
+  appDiv.className = 'dashboard-shell';
 
-  const title = document.createElement('h1');
-  title.textContent = 'Práctica Salesforce Agentforce';
-  appDiv.appendChild(title);
+  const todayCount = studyProfile.dailyAnswers[todayKey()] || 0;
+  const dailyPct = Math.min(100, Math.round((todayCount / DAILY_GOAL) * 100));
+  const level = getLevelInfo();
+  const accuracy = studyProfile.totalAnswered ? Math.round((studyProfile.totalCorrect / studyProfile.totalAnswered) * 100) : 0;
+  const weakModule = Object.entries(studyProfile.moduleStats)
+    .filter(([, value]) => value.total >= 3)
+    .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))[0];
+
+  const hero = document.createElement('section');
+  hero.className = 'study-hero';
+  hero.innerHTML = `
+    <div>
+      <span class="eyebrow">AGENTFORCE SPECIALIST · SPRING '26</span>
+      <h1>Tu misión de hoy</h1>
+      <p>${todayCount >= DAILY_GOAL ? 'Objetivo completado. Un repaso corto consolidará lo aprendido.' : `Responde ${DAILY_GOAL - todayCount} preguntas más para completar el objetivo diario.`}</p>
+    </div>
+    <div class="level-orb"><strong>${level.level}</strong><span>NIVEL</span></div>`;
+  appDiv.appendChild(hero);
+
+  const dashboard = document.createElement('section');
+  dashboard.className = 'dashboard-grid';
+  dashboard.innerHTML = `
+    <article class="mission-card">
+      <div class="mission-card-top"><span>Objetivo diario</span><strong>${todayCount}/${DAILY_GOAL}</strong></div>
+      <div class="daily-progress"><span style="width:${dailyPct}%"></span></div>
+      <small>${dailyPct}% completado · ${studyProfile.xp} XP totales</small>
+    </article>
+    <article class="metric-card"><span class="metric-icon">🔥</span><div><strong>${getStudyStreak()}</strong><span>días de racha</span></div></article>
+    <article class="metric-card"><span class="metric-icon">🎯</span><div><strong>${accuracy}%</strong><span>precisión global</span></div></article>
+    <article class="metric-card"><span class="metric-icon">🧠</span><div><strong>${Object.keys(failedQuestionsMap).length}</strong><span>errores pendientes</span></div></article>`;
+  appDiv.appendChild(dashboard);
+
+  const actionHeading = document.createElement('div');
+  actionHeading.className = 'section-heading';
+  actionHeading.innerHTML = `<div><span class="eyebrow">SIGUIENTE PASO</span><h2>¿Cómo quieres avanzar?</h2></div>${weakModule ? `<span class="weak-chip">Reforzar: ${weakModule[0]}</span>` : ''}`;
+  appDiv.appendChild(actionHeading);
+
+  const actions = document.createElement('section');
+  actions.className = 'action-grid';
+  appDiv.appendChild(actions);
+  createMenuCard(actions, '⚡', 'Sesión rápida', '10 preguntas adaptadas a tus errores y puntos débiles.', 'Empezar ahora', startQuickStudy, true);
+  createMenuCard(actions, '📚', 'Estudiar por módulo', 'Practica un área concreta con corrección inmediata.', 'Elegir módulo', showUnitsMenu);
+  createMenuCard(actions, '⏱️', 'Simulacro real', '60 preguntas, 105 minutos y distribución oficial.', 'Ver simulacros', showOfficialExamsMenu);
+  createMenuCard(actions, '📈', 'Mi progreso', 'Consulta tu evolución, media y últimos resultados.', 'Abrir estadísticas', showStatsPanel);
 
   // Toggle extra time
   const timeToggleDiv = document.createElement('div');
-  timeToggleDiv.className = 'time-toggle-container';
+  timeToggleDiv.className = 'time-toggle-container compact-setting';
 
   const toggleLabel = document.createElement('label');
   toggleLabel.className = 'time-toggle-label';
@@ -218,11 +342,9 @@ function showMainMenu() {
     : `⏱ Tiempo: ${EXAM_BASE_MINUTES} min`;
   timeToggleDiv.appendChild(timeInfoSpan);
 
-  appDiv.appendChild(timeToggleDiv);
-
   const activeState = JSON.parse(localStorage.getItem('activeExamState'));
   if (activeState && activeState.currentQuestions && activeState.currentQuestions.length > 0) {
-    const resumeBtn = createButton(appDiv, ' ⏳ CONTINUAR EXAMEN EN CURSO', () => {
+    const resumeBtn = createButton(appDiv, '⏳ Continuar examen en curso', () => {
       currentQuestions = activeState.currentQuestions;
       currentIndex = activeState.currentIndex;
       userAnswers = activeState.userAnswers;
@@ -232,11 +354,37 @@ function showMainMenu() {
     resumeBtn.style.background = 'linear-gradient(92deg, #d69e2e 0%, #b7791f 100%)';
   }
 
-  createButton(appDiv, ' UNITS (por módulo)', () => showUnitsMenu());
-  createButton(appDiv, ' MODO EXAMEN (Aleatorio)', () => startGeneralExamMode());
-  createButton(appDiv, ' EXÁMENES OFICIALES', () => showOfficialExamsMenu());
-  createButton(appDiv, ' MI PROGRESO Y ESTADÍSTICAS', () => showStatsPanel());
-  createButton(appDiv, ' REPASAR MIS ERRORES', () => startErrorReviewMode());
+  const secondary = document.createElement('div');
+  secondary.className = 'secondary-actions';
+  createButton(secondary, '🎲 Examen aleatorio', startGeneralExamMode);
+  createButton(secondary, '🩹 Repasar errores', startErrorReviewMode);
+  secondary.appendChild(timeToggleDiv);
+  appDiv.appendChild(secondary);
+}
+
+function createMenuCard(parent, icon, title, description, cta, action, featured = false) {
+  const card = document.createElement('button');
+  card.className = `menu-card${featured ? ' featured' : ''}`;
+  card.innerHTML = `<span class="menu-card-icon">${icon}</span><span class="menu-card-copy"><strong>${title}</strong><small>${description}</small><em>${cta} →</em></span>`;
+  card.onclick = action;
+  parent.appendChild(card);
+}
+
+function startQuickStudy() {
+  const failedIds = Object.keys(failedQuestionsMap).map(Number);
+  const weakModules = Object.entries(studyProfile.moduleStats)
+    .filter(([, value]) => value.total > 0)
+    .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))
+    .map(([module]) => module);
+  const candidates = [
+    ...app.questions.filter(q => failedIds.includes(q.id)),
+    ...weakModules.flatMap(module => app.questions.filter(q => q.module === module)),
+    ...mezclarArray([...app.questions]),
+  ];
+  const unique = [...new Map(candidates.map(question => [question.id, question])).values()];
+  currentQuestions = mezclarArray(unique.slice(0, 10));
+  currentIndex = 0;
+  renderQuestionWithFeedback(currentQuestions[currentIndex], 'Sesión rápida');
 }
 
 function showStatsPanel() {
@@ -248,20 +396,28 @@ function showStatsPanel() {
   title.textContent = 'Panel de Estadísticas';
   appDiv.appendChild(title);
   
-  if (examHistory.length === 0) {
-    const p = document.createElement('p');
-    p.style.textAlign = 'center';
-    p.textContent = 'Aún no has completado ningún examen.';
-    appDiv.appendChild(p);
-    return;
-  }
-  
-  const avg = Math.round(examHistory.reduce((acc, curr) => acc + curr.score, 0) / examHistory.length);
-  
+  const avg = examHistory.length ? Math.round(examHistory.reduce((acc, curr) => acc + curr.score, 0) / examHistory.length) : 0;
+  const accuracy = studyProfile.totalAnswered ? Math.round((studyProfile.totalCorrect / studyProfile.totalAnswered) * 100) : 0;
+  const level = getLevelInfo();
   const statsContent = document.createElement('div');
-  statsContent.innerHTML = `<div class="score-display score-passed"><div class="score-percent">${avg}%</div><div class="score-detail">Nota Media Histórica</div></div>` + 
-    `<h3>Últimos exámenes:</h3><ul style="text-align:left; line-height:1.8;">` + examHistory.slice(-10).map(e => `<li>${e.date}: <strong>${e.score}%</strong> (${e.title})</li>`).join('') + `</ul>`;
-  
+  statsContent.innerHTML = `
+    <div class="progress-summary-grid">
+      <article><strong>${level.level}</strong><span>Nivel actual</span></article>
+      <article><strong>${studyProfile.xp}</strong><span>XP acumulados</span></article>
+      <article><strong>${accuracy}%</strong><span>Precisión</span></article>
+      <article><strong>${getStudyStreak()}</strong><span>Racha diaria</span></article>
+    </div>
+    <div class="level-progress-wrap"><div><span>Nivel ${level.level}</span><span>${level.inLevel}/${level.next} XP</span></div><div class="daily-progress"><span style="width:${Math.round(level.inLevel / level.next * 100)}%"></span></div></div>
+    <h3>Logros</h3>
+    <div class="achievement-grid">${ACHIEVEMENTS.map(item => `<article class="${studyProfile.achievements.includes(item.id) ? 'unlocked' : 'locked'}"><span>${item.icon}</span><strong>${item.title}</strong></article>`).join('')}</div>
+    <h3>Rendimiento por módulo</h3>
+    <div class="module-stats">${Object.entries(studyProfile.moduleStats).map(([module, value]) => {
+      const pct = Math.round(value.correct / value.total * 100);
+      return `<div class="module-stat-row"><span class="module-stat-name">${module}</span><div class="module-stat-bar-container"><div class="module-stat-bar" style="width:${pct}%"></div></div><span class="module-stat-pct">${pct}%</span></div>`;
+    }).join('') || '<p>Todavía no hay respuestas registradas.</p>'}</div>
+    <h3>Últimos simulacros</h3>
+    ${examHistory.length ? `<div class="history-list">${examHistory.slice(-8).reverse().map(e => `<div><span>${e.date}</span><strong>${e.score}%</strong><small>${e.title}</small></div>`).join('')}</div>` : '<p>Aún no has completado ningún simulacro.</p>'}
+    <p class="historical-average">Media histórica de simulacros: <strong>${avg}%</strong></p>`;
   appDiv.appendChild(statsContent);
 }
 
@@ -302,7 +458,7 @@ function showOfficialExamsMenu() {
   createBackButton(appDiv, showMainMenu);
 
   const title = document.createElement('h2');
-  title.textContent = 'Selecciona un Examen Oficial';
+  title.textContent = 'Selecciona un simulacro';
   appDiv.appendChild(title);
 
   const grid = document.createElement('div');
@@ -322,7 +478,7 @@ function selectOfficialModeType(examIdentifier) {
   appDiv.innerHTML = '';
   createBackButton(appDiv, showOfficialExamsMenu);
 
-  const titleText = `Examen Oficial ${examIdentifier}`;
+  const titleText = `Simulacro ${examIdentifier}`;
   const title = document.createElement('h2');
   title.textContent = titleText;
   appDiv.appendChild(title);
@@ -412,7 +568,7 @@ function renderQuestionWithFeedback(question, titleContext) {
   const appDiv = document.getElementById('app');
   appDiv.innerHTML = '';
   appDiv.classList.remove('fade-in'); void appDiv.offsetWidth; appDiv.classList.add('fade-in');
-  createBackButton(appDiv, showUnitsMenu);
+  createBackButton(appDiv, titleContext === 'Sesión rápida' ? showMainMenu : showUnitsMenu);
 
   const info = document.createElement('p');
   info.className = 'question-info';
@@ -442,6 +598,7 @@ function renderQuestionWithFeedback(question, titleContext) {
     } else {
       currentStreak = 0;
     }
+    recordStudyAnswer(question, isCorrect);
 
     // Marcar opciones en verde/rojo
     markOptions(question, selected);
@@ -687,6 +844,7 @@ function renderBlockingQuestion(question, titleContext, examId) {
   const actionBtn = document.createElement('button');
   actionBtn.textContent = 'Comprobar';
   appDiv.appendChild(actionBtn);
+  let attemptRecorded = false;
 
   actionBtn.onclick = () => {
     if (actionBtn.textContent === 'Siguiente →') {
@@ -703,6 +861,10 @@ function renderBlockingQuestion(question, titleContext, examId) {
     if (selected.length === 0) return;
 
     const isCorrect = validateAnswer(question, selected);
+    if (!attemptRecorded) {
+      recordStudyAnswer(question, isCorrect);
+      attemptRecorded = true;
+    }
 
     if (isCorrect) {
       currentStreak++;
@@ -942,6 +1104,11 @@ function showExamResults(title) {
   });
   localStorage.setItem('failedQuestionsMap', JSON.stringify(failedQuestionsMap));
 
+  const newlyUnlocked = userAnswers.flatMap(answer => recordStudyAnswer(answer.question, validateAnswer(answer.question, answer.selected), true, false));
+  newlyUnlocked.push(...unlockAchievements({ score }));
+  saveStudyProfile();
+  if (newlyUnlocked.length) showAchievementToast(newlyUnlocked[0]);
+
   const h2 = document.createElement('h2');
   h2.textContent = 'Resultados del Examen';
   appDiv.appendChild(h2);
@@ -954,6 +1121,7 @@ function showExamResults(title) {
     <div class="score-detail">${correct} / ${total} correctas</div>
     <div class="score-status">${passed ? ' ¡APROBADO!' : '❌ SUSPENSO'}</div>
     <div class="score-threshold">Umbral de aprobado: 73%</div>
+    <div class="xp-earned">+${correct * 12 + (total - correct) * 4} XP de estudio</div>
   `;
   appDiv.appendChild(scoreDiv);
 
