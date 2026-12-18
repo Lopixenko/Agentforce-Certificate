@@ -1,675 +1,143 @@
 [
   {
-    "id": 610,
+    "question": "Universal Containers has multiple Salesforce orgs, each with a unique customer service agent where a verification agent must pass customer identity data to downstream agents handling account modifications. The customer ID must remain secure and persistent across agent handoffs without exposure to LLM modification. What is the most appropriate configuration?",
+    "options": [
+      "Implement a custom object to temporarily store verification status and have each agent query it via SOQL actions during execution.",
+      "Store customer identity information in conversation variables created by the first agent and have other agents read those same conversation variables.",
+      "Use the Agent API to start the downstream agent's session and pass the verified customer ID as a read-only context variable, ensuring security and preventing LLM alteration."
+    ],
+    "correctAnswers": [
+      2
+    ],
     "module": "Multi-Agent Orchestration",
-    "question": "Fashion Forward Retail is creating a virtual styling assistant that needs to generate personalized outfit recommendations using their proprietary style prediction engine, which is accessible via REST APIs. Which Agentforce capability will simplify the integration between the assistant and this external recommendation tool?",
+    "explanation": "La solución más segura es usar la Agent API para iniciar la sesión del agente secundario y pasar el ID de cliente como una variable de contexto de solo lectura. Esto garantiza la seguridad y evita que el LLM modifique datos críticos.",
+    "id": 196
+  },
+  {
+    "id": 440,
+    "module": "AI Agents",
+    "question": "GreenStay Hotels' agent needs to send a booking confirmation email immediately after successfully processing a reservation, as part of the same deterministic sequence, without waiting for the LLM to decide whether to do it. Which Agent Script keyword lets the specialist chain that action to run right after the reservation action completes?",
     "options": [
-      "External Service connectors.",
-      "Model Context Protocol, offering a standardized framework for exposing external services as discoverable tools.",
-      "Custom Apex callouts."
+      "`mutable`",
+      "`run`",
+      "`available when`"
     ],
     "correctAnswers": [
       1
     ],
-    "explanation": "Model Context Protocol (MCP) provee un marco estandarizado para exponer servicios externos como herramientas descubribles, facilitando que el agente los invoque dinámicamente."
+    "explanation": "En Agent Script, la palabra clave `run` asegura la ejecución inmediata y determinista de una acción tras otra. Esto elimina la discreción del LLM, garantizando la secuencia correcta."
   },
   {
+    "id": 84,
     "module": "AI Agents",
-    "question": "What is the importance of Action Instructions when creating a custom Agent action?",
+    "question": "Universal Containers (UC) wants to enable its sales team to get insights into product and competitor names mentioned during calls. How should UC meet this requirement?",
     "options": [
-      "Action Instructions determine the data inputs and outputs of the action.",
-      "Action Instructions set the security permissions for who can execute the action.",
-      "Action Instructions define the expected user experience of an action."
+      "Enable Einstein Conversation Insights, assign permission sets, define recording managers, and customize insights with up to 50 competitor names.",
+      "up to 25 keywords per insight",
+      "Enable Einstein Conversation Insights, enable sales recording, assign permission sets, and customize insights with up to 50 products."
     ],
     "correctAnswers": [
-      2
+      1
     ],
-    "explanation": "Las Action Instructions son fundamentales porque guían al LLM sobre cómo y cuándo ejecutar una acción, definiendo la experiencia del usuario.",
-    "id": 116
+    "explanation": "Conversation Intelligence (antes Einstein Conversation Insights) requiere conectar un proveedor de grabaciones, asignar permission sets y definir insights; cada insight admite hasta 25 keywords (hasta 100 insights)."
   },
   {
-    "id": 46,
-    "module": "AI Agents",
-    "question": "Universal Containers recently launched a pilot program to integrate conversational AI into its CRM business operations with Agentforce Agents. How should the Agentforce Specialist monitor Agents' usability and the assignment of actions?",
-    "options": [
-      "Run Agent Analytics",
-      "Query Agent logs via Metadata API",
-      "Use Platform Debug Logs"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Use Agent Analytics para monitorear la usabilidad de los agentes y la asignación de acciones."
-  },
-  {
-    "id": 510,
+    "id": 232,
     "module": "Data 360 Fundamentals",
-    "question": "A company implementing Einstein Generative AI needs to ensure that audit logs and feedback data from AI interactions are available for compliance reporting and analysis. What infrastructure consideration applies to this requirement?",
+    "question": "Universal Containers (UC) wants to ensure its compliance team can retrieve exact matches of policy clause numbers from a structured legal document library. Which search type should UC implement?",
     "options": [
-      "Storing AI audit data requires provisioning Data Cloud for scalable storage and reporting capabilities.",
-      "AI audit data must be stored in custom objects configured specifically for compliance tracking.",
-      "Salesforce big objects are required to handle the volume of audit data generated by AI interactions."
+      "Use keyword search for exact term matching on structured fields like clause numbers.",
+      "Use hybrid search to blend keyword and semantic recall.",
+      "Use semantic search to interpret synonyms of clauses dynamically."
     ],
     "correctAnswers": [
       0
     ],
-    "explanation": "Data Cloud es la infraestructura nativa y escalable diseñada para almacenar grandes volúmenes de datos de auditoría e interacciones de IA."
+    "explanation": "Para coincidencias exactas de términos específicos como números de cláusulas, se debe usar la búsqueda por palabras clave (keyword search). La búsqueda semántica no es tan precisa para identificar valores alfanuméricos literales."
   },
   {
-    "id": 512,
+    "id": 570,
     "module": "Prompt Engineering",
-    "question": "A company is implementing AI to streamline their sales operations. They want to automate the creation of contract summaries that extract key terms and conditions from complex legal documents. Which improvement specifically requires the use of a prompt building tool?",
+    "question": "A specialist configured data masking within the trust layer to protect sensitive information. They now need to verify that the correct fields are being masked during AI interactions. How should they begin validating that masking is working as expected?",
     "options": [
-      "Generating an AI-powered score that predicts which leads are most likely to convert.",
-      "Populating a custom field with AI-generated text summarizing the key terms of a sales contract.",
-      "Calculating an AI-driven estimate of how long it will take to close each opportunity."
+      "Use Flow Debugger in Prompt Builder to examine field merge values.",
+      "Enable collection of Einstein Generative AI audit data through the feedback configuration page.",
+      "Request audit data exports from the security section of system setup."
     ],
     "correctAnswers": [
       1
     ],
-    "explanation": "Prompt Builder está diseñado específicamente para tareas de generación de texto, como resumir documentos, a diferencia de las herramientas predictivas."
+    "explanation": "Habilitar la recopilación de datos de auditoría de Einstein Generative AI permite ver el prompt original, el enmascarado y la salida. Es la forma correcta de validar que el enmascaramiento de datos funciona."
   },
   {
-    "id": 325,
+    "id": 352,
     "module": "Prompt Engineering",
-    "question": "A customer wants to analyze complete agent interactions, from the initial user request through to the final resolution, to better understand agent behavior and response quality. Which Agentforce feature should an Agentforce Specialist recommend?",
+    "question": "A newly hired Agentforce Specialist at Universal Containers asks which tools make up Agentforce Studio so she can plan the team's build-test-monitor lifecycle. What is the correct composition?",
     "options": [
-      "Agent Inspection",
-      "Agent Insights",
-      "Agent Optimization"
+      "Prompt Builder + Model Builder + Flow Builder.",
+      "Agentforce Builder + Testing Center + Observability.",
+      "Legacy Agent Builder + Data 360 + Trust Layer."
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Agentforce Studio centraliza el ciclo de vida de los agentes mediante Agentforce Builder para construcción, Testing Center para pruebas, y Observability para el monitoreo. No incluye herramientas externas de otras nubes en su composición base."
+  },
+  {
+    "id": 54,
+    "module": "AI Agents",
+    "question": "A sales manager is using Agent Assistant to streamline their daily tasks. They ask the agent to \"Show me a list of my open opportunities.\" How does the large language model (LLM) in Agentforce identify and execute the action to show the sales manager a list of open opportunities?",
+    "options": [
+      "Using a dialog pattern, the LLM matches the user query to the available topic, action and steps then performs the steps for each action.",
+      "The LLM uses a static set of rules to match the user's request with predefined topics and actions.",
+      "The LLM interprets the user's request, generates a plan by identifying the appropriate topics and actions, and executes the actions to retrieve and display the open opportunities."
     ],
     "correctAnswers": [
       2
     ],
-    "explanation": "Agentforce Optimization es la herramienta adecuada para analizar el comportamiento y calidad de interacciones completas, ofreciendo puntuaciones y detección de patrones. A diferencia de Session Tracing que solo captura datos, Optimization permite analizarlos profundamente."
+    "explanation": "El LLM interpreta la petición, genera un plan identificando los topics y actions adecuados, y los ejecuta."
   },
   {
-    "id": 286,
+    "id": 304,
     "module": "AI Agents",
-    "question": "Universal Containers’ administrator has developed a new agent in a sandbox environment and now wants to deploy it to production. What should the administrator do to deploy an agent?",
+    "question": "What is one key purpose of action instructions when creating a custom agent action in Agentforce?",
     "options": [
-      "Manually recreate the agent configuration, topics, and actions in production because change sets cannot be used,",
-      "Export agent components as JSON files and manually import them inte production using the Metadata API.",
-      "Create an outbound change set with all the necessary agent components, then upload to production."
+      "Action instructions define the temperature of the large language model (LLM) powering the Reasoning Engine.",
+      "Action instructions tell the user how to call this action in a conversation.",
+      "Action instructions help the reasoning engine decide which action to use."
     ],
     "correctAnswers": [
       2
     ],
-    "explanation": "Los agentes y sus componentes deben implementarse entre entornos sandbox y producción mediante la creación de conjuntos de cambios salientes."
+    "explanation": "Las instrucciones de acción sirven para guiar al Motor de Razonamiento sobre cuándo y cómo debe invocar una acción específica."
   },
   {
-    "id": 437,
-    "module": "AI Agents",
-    "question": "Harbor Freight needs its agent to verify a shipment's hazardous material status before processing a release action. The conversation must stay natural and unscripted, but the verification step must never be skipped. What should the specialist configure?",
+    "question": "What is the primary advantage of creating an individual retriever instead of the default retriever?",
     "options": [
-      "Place the verification logic in a flow, make the release action invisible until a verification variable is true, and set that variable only after the flow runs.",
-      "Add a system instruction that says \"Always verify hazmat status before releasing shipment\" and rely on the LLM to comply.",
-      "Create a separate agent for hazardous materials and force the user to transfer to it before any release action."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Usar un flujo determinista para establecer una variable y controlar la disponibilidad de la acción con `available when` garantiza que nunca se omita la verificación. Esto mantiene el resto de la conversación fluida y natural."
-  },
-  {
-    "question": "Universal Containers (UC) is tracking web activities in Data Cloud for a unified contact, and wants to use that in a prompt template to help extract insights from the data. Assuming that the Contact object is one of the objects associated with the prompt template, what is a valid way for UC to do this?",
-    "options": [
-      "Call the prompt directly from Data Cloud with a web tracing activity included in the prompt definition.",
-      "Add the activity records as an enrichment related list to the Contact then pass the Contact into a prompt template workspace using related list grounding.",
-      "Create a prompt template that takes a list of all Data Cloud activity records as input to pass to the large language model (LLM)."
+      "Individual retrievers can aggregate multiple data spaces and data model objects (DMOs) into a unified retriever output.",
+      "Individual retrievers allow the configuration of filters, specified fields, and how many results are returned.",
+      "Individual retrievers automatically generate new search indexes and dynamically update vectors."
     ],
     "correctAnswers": [
       1
     ],
     "module": "Data 360 Fundamentals",
-    "explanation": "La mejor manera de incluir actividad web es agregar esos registros como una lista relacionada al Contacto en Data Cloud para usarla en el prompt.",
-    "id": 150
+    "explanation": "Un retriever individual permite ajustar filtros, campos y límite de resultados. Esto brinda mayor control y precisión que la configuración predeterminada.",
+    "id": 192
   },
   {
-    "id": 664,
+    "id": 508,
     "module": "Prompt Engineering",
-    "question": "When creating a prompt template that includes grounding data, what factor must an administrator consider regarding the selected AI model?",
+    "question": "A company has effectively used prompt templates to update summary fields on Lightning record pages. An admin now wants to incorporate similar functionality into Flow automation. How can they get responses from prompt templates within a flow?",
     "options": [
-      "The model's geographic data residency requirements.",
-      "The model's training data cutoff date.",
-      "The model's input token limit must accommodate both instructions and grounding data to prevent truncation of important context."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Es esencial considerar que el límite de tokens del modelo debe ser suficiente para incluir tanto las instrucciones como los datos de anclaje (grounding). Si se supera este límite, se trunca información clave y la calidad de la respuesta disminuye."
-  },
-  {
-    "id": 538,
-    "module": "Data 360 Fundamentals",
-    "question": "A data specialist is configuring a custom retriever for an assistant that answers questions about technical documentation. They need to ensure the retriever only returns documents from the current product line and excludes deprecated models. What capability do filters provide in this context?",
-    "options": [
-      "Filters narrow search results by applying conditions based on indexed fields, ensuring only documents matching specified criteria are returned.",
-      "Filters automatically mask sensitive technical specifications to prevent exposure of proprietary information.",
-      "Filters combine multiple documents into summarized responses for more efficient information delivery."
+      "Use the Prompt Template action in Flow to call the template and capture the response.",
+      "Write Invocable Apex.",
+      "Use a Flow screen element to paste the prompt text manually."
     ],
     "correctAnswers": [
       0
     ],
-    "explanation": "Los filtros en los 'custom retrievers' limitan los resultados aplicando condiciones sobre campos indexados, como excluir modelos obsoletos."
-  },
-  {
-    "id": 243,
-    "module": "Data 360 Fundamentals",
-    "question": "Universal Containers is indexing millions of product manuals where users may ask both structured queries (model numbers) and natural language Questions (for example, \"How do I reset my device?\"). Which retrieval approach should the company use?",
-    "options": [
-      "Use keyword search only, since model numbers dominate queries.",
-      "Use semantic search only, as natural language is always preferred.",
-      "Use hybrid search to combine keyword precision with semantic flexibility."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "La búsqueda híbrida combina la precisión de palabras clave con la flexibilidad de la búsqueda semántica. Es ideal para consultas que mezclan términos estructurados y lenguaje natural."
-  },
-  {
-    "id": 564,
-    "module": "AI Agents",
-    "question": "A sales director asks their AI assistant, \"Show me all deals that are close to closing this quarter.\" The assistant then displays a list of opportunities with high probability scores and upcoming close dates. What process enables the assistant to understand the request and take the correct action?",
-    "options": [
-      "The language model interprets the natural language request, creates an execution plan identifying relevant topics and actions, then runs those actions to retrieve and display the information.",
-      "The assistant uses a predefined mapping of keywords to actions.",
-      "The assistant follows a fixed dialog script with menus."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "El LLM interpreta la solicitud en lenguaje natural y crea un plan de ejecución identificando las acciones necesarias. Agentforce no utiliza menús fijos ni un simple mapeo de palabras clave."
-  },
-  {
-    "id": 108,
-    "module": "AI Agents",
-    "question": "Universal Containers (UC) noticed an increase in customer contract cancellations in the last few months. UC is seeking ways to address this issue by implementing a proactive outreach program to customers before they cancel their contracts and is asking the Salesforce team to provide suggestions. Which use case functionality of Model Builder aligns with UC's request?",
-    "options": [
-      "Product recommendation prediction",
-      "Customer churn prediction",
-      "Contract Renewal Date prediction"
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "La predicción de abandono de clientes (Customer churn) permite identificar usuarios en riesgo para realizar un contacto proactivo."
-  },
-  {
-    "id": 110,
-    "module": "Testing, Deployment, and Maintenance",
-    "question": "Which feature in the Einstein Trust Layer helps to minimize the risks of jailbreaking and prompt injection attacks?",
-    "options": [
-      "Secure Data Retrieval and Grounding",
-      "Data Masking",
-      "Prompt Defense"
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Prompt Defense es la función de la capa de confianza que actúa como barrera contra ataques de jailbreaking e inyección de prompts."
-  },
-  {
-    "id": 318,
-    "module": "Prompt Engineering",
-    "question": "Northern Trail Outfitters (NTO) wants to configure Einstein Trust Layer in its production org but is unable to see the option on the Setup page. After provisioning Data Cloud, which step must an Al Specialist take to make this option available to NTO?",
-    "options": [
-      "Turn on Agent.",
-      "Turn on Einstein Generative AI.",
-      "Turn on Prompt Builder."
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "Habilitar la IA generativa de Einstein es un requisito previo indispensable para poder acceder y configurar la capa de confianza (Trust Layer)."
-  },
-  {
-    "id": 53,
-    "module": "AI Agents",
-    "question": "Universal Containers would like to route a service agent conversation to a human agent queue. Which tool connects the service agent to the human agent queue for escalation?",
-    "options": [
-      "Screen Flow",
-      "Prompt Flow",
-      "Outbound Omni-Channel Flow"
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Un Outbound Omni-Channel Flow conecta la conversación del agente virtual con la cola de agentes humanos."
-  },
-  {
-    "id": 251,
-    "module": "Data 360 Fundamentals",
-    "question": "Universal Containers (UC) is rolling out an Al-powered support assistant to help customer service agents quickly retrieve relevant troubleshooting steps and policy guidelines. The assistant relies on a search index in Data Cloud that contains product manuals, policy documents, and past case resolutions. During testing, UC notices that agents are receiving too many irrelevant results from older product versions that no longer apply. How should UC address this issue?",
-    "options": [
-      "Create a custom retriever in Einstein Studio, and apply filters for publication date and product line.",
-      "Use the default retriever, as it already searches the entire search index and provides broad coverage.",
-      "Modify the search index to only store documents from the last year and remove older records."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "La mejor solución es crear un 'Custom Retriever' en Einstein Studio para aplicar filtros de metadatos como fecha o línea de productos. Esto mejora la relevancia de la búsqueda sin eliminar datos históricos."
-  },
-  {
-    "id": 230,
-    "module": "Testing, Deployment, and Maintenance",
-    "question": "Universal Containers (UC) is preparing and defining success criteria for Agentforce Testing Center test cases. Which details should UC specify as the expected output to ensure the tests accurately reflect the agent's functionality?",
-    "options": [
-      "Expected Topic API Name",
-      "Expected Flow API Name",
-      "Expected Prompt Template Name"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Para validar que el agente clasifica correctamente la intención del usuario, se debe verificar que selecciona el tema adecuado. Esto se define como el 'Expected Topic API Name' en el Testing Center."
-  },
-  {
-    "id": 15,
-    "module": "Testing, Deployment, and Maintenance",
-    "question": "Universal Containers recently added a custom flow for processing returns and created a new Agent Action. Which action should the company take to ensure the Agentforce Service Agent can run this new flow as part of the new Agent Action?",
-    "options": [
-      "Assign the Manage Users permission to the Agentforce Agent user.",
-      "Assign the Run Flows permission to the Agentforce Agent user.",
-      "Recreate the flow using the Agentforce Agent user."
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "Para que el Agente pueda ejecutar un Flujo, su usuario subyacente debe tener asignado el permiso explícito de 'Run Flows'."
-  },
-  {
-    "id": 279,
-    "module": "AI Agents",
-    "question": "Universal Containers (UC) is setting up a new Agentforce Service Agent. The company has sensitive medical product research stored internally and wants to ensure the agent cannot access it. What should UC da?",
-    "options": [
-      "Assign the Agentforce Service Agent user the lowest possible role in the organization's hierarchy to block access.",
-      "Disable the Agentforce Service Agent's ability to use any Salesforce custom object or related fields.",
-      "Follow the principle of least privilege and avoid granting permission to view the Medical Product object or related"
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Se debe aplicar el principio de privilegio mínimo, excluyendo los permisos de acceso al objeto confidencial en el perfil del Agente."
-  },
-  {
-    "id": 666,
-    "module": "Data 360 Fundamentals",
-    "question": "When files are uploaded to an Agentforce Data Library and the library is configured, what happens to make those files usable for AI retrieval?",
-    "options": [
-      "The files are indexed into Data Cloud, making them searchable and accessible for AI queries.",
-      "The files are stored in Salesforce File Storage at a specified location.",
-      "The files are compressed and archived in a system-defined location."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Cuando se suben archivos a la Agentforce Data Library, estos se indexan en Data Cloud para hacerlos buscables y accesibles para consultas de IA. El simple almacenamiento de archivos no es suficiente para la generación aumentada por recuperación (RAG)."
-  },
-  {
-    "id": 336,
-    "module": "AI Agents",
-    "question": "Universal Containers requires that when its payment subagent finishes, the conversation ALWAYS moves to the survey subagent — without leaving the decision to the LLM. How should this be implemented in Agent Script?",
-    "options": [
-      "In the after_reasoning block, write: transition to @subagent.survey (without the @utils. prefix).",
-      "In reasoning.actions, add: go_survey: @utils.transition to @subagent.survey.",
-      "Write: set @utils.transition = @subagent.survey at the end of the instructions."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "En bloques deterministas, la sintaxis correcta es 'transition to @subagent.X', garantizando la transición de forma obligatoria. El uso de '@utils.transition to' deja la decisión final al LLM."
-  },
-  {
-    "id": 389,
-    "module": "Prompt Engineering",
-    "question": "A large manufacturing company has deployed three specialized Employee Agents: Facilities Request, IT Helpdesk, and Benefits Inquiry. Employees often pick the wrong agent (e.g., asking the Benefits agent to unlock a laptop), leading to failed interactions and frustration. Leadership wants a single, unified entry point that automatically understands intent and routes to the correct specialized agent, without requiring employees to choose from a list. Which architecture should be implemented?",
-    "options": [
-      "A single orchestrator agent that uses a Multi-Agent (SOMA) design to interpret user input and delegate to the appropriate specialized agent dynamically.",
-      "A validation rule on the Agent Session object that blocks mismatched requests and prompts the user to reselect the correct agent.",
-      "A standalone Multi-Agent system where each agent includes a first message asking the user to confirm their department before proceeding."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Una arquitectura Multi-Agent (SOMA) usa un agente orquestador principal que delega dinámicamente cada consulta al agente especializado correcto."
-  },
-  {
-    "module": "Testing, Deployment, and Maintenance",
-    "question": "Universal Containers deploys a new Agentforce Service Agent into the company's website but is getting feedback that the Agentforce Service Agent is not providing answers to customer questions that are found in the company's Salesforce Knowledge articles. What is the most likely cause?",
-    "options": [
-      "The Agentforce Service Agent user was not given the Allow View Knowledge permission set.",
-      "The Knowledge articles are not published in the correct language.",
-      "The Data Library was not connected to the correct Experience Cloud site."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Si el agente no responde usando Knowledge, lo más probable es que el usuario del agente no tenga el permiso 'Allow View Knowledge'.",
-    "id": 123
-  },
-  {
-    "module": "Data 360 Fundamentals",
-    "question": "What is automatically created when a custom search index is created in Data Cloud?",
-    "options": [
-      "A retriever that shares the name of the custom search index.",
-      "A data stream and a data lake object.",
-      "A prompt template linked to the search index."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Al crear un índice de búsqueda en Data Cloud, se genera automáticamente un retriever con el mismo nombre para facilitar las búsquedas.",
-    "id": 114
-  },
-  {
-    "id": 500,
-    "module": "Prompt Engineering",
-    "question": "A business stakeholder wants to use AI to generate summaries based on Data Cloud data. Which methods can they use to access Data Cloud data from Prompt Builder?",
-    "options": [
-      "Using Data Cloud related lists alone.",
-      "Using only external APIs to import Data Cloud data.",
-      "Accessing DMOs directly in Flex templates, using Data Cloud related lists, and fetching data via prompt-initiated flows."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Data Cloud se puede integrar nativamente en Prompt Builder usando DMOs directos en Flex templates, listas relacionadas, y flujos de iniciación de prompts."
-  },
-  {
-    "id": 99,
-    "module": "AI Agents",
-    "question": "Universal Containers' service team wants to customize the standard case summary response from Agentforce . What should the AI Specialist do to achieve this?",
-    "options": [
-      "Customize the standard Record Summary template for the Case object,",
-      "Summarize the Case with a standard Agentforce action.",
-      "Create a custom Record Summary prompt template for the Case object."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Se debe crear una plantilla de Record Summary personalizada para el objeto Case."
-  },
-  {
-    "id": 52,
-    "module": "Data 360 Fundamentals",
-    "question": "A Universal Containers administrator is setting up Einstein Data Libraries. After creating a new library, the administrator notices that only the file upload option is available; there is no option to configure the library using a Salesforce Knowledge base. What is the most likely cause of this issue?",
-    "options": [
-      "Salesforce Knowledge is not enabled in the organization; without Salesforce Knowledge enabled, the Knowledge-based data source option will not be available in Einstein Data Libraries.",
-      "The current Salesforce org lacks the necessary Einstein for Service permissions that support the Knowledge-based Data Library option, so only the file upload option is presented.",
-      "The administrator is not using Lightning Experience, which is required to display all data source options, including the Knowledge base option, when configuring Einstein Data Libraries."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Si Salesforce Knowledge no está habilitado, la opción de fuente de datos basada en Knowledge no estará disponible."
-  },
-  {
-    "id": 227,
-    "module": "Testing, Deployment, and Maintenance",
-    "question": "An administrator at Universal Containers has successfully deployed a new agent from a sandbox to production using a change set. The agent uses a prompt template that invokes a Salesforce flow to perform a complex calculation. In production, when users interact with the agent, it fails with an error message every time the flow is supposed to run. The flow was included in the change set and is present in production. What is the most likely cause of this issue?",
-    "options": [
-      "The change set did not include the dependent Apex classes for the flow.",
-      "The flow was not manually activated in the production org after the deployment.",
-      "The user in production does not have permission to run the flow."
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "Los flujos desplegados mediante Change Sets llegan a Producción en estado inactivo por defecto. El administrador debe activar el flujo manualmente para que el agente pueda ejecutarlo sin errores."
-  },
-  {
-    "id": 544,
-    "module": "Prompt Engineering",
-    "question": "A development team needs to create a prompt template that can be invoked from a custom Visualforce page. Which prompt template type should they select?",
-    "options": [
-      "Universal templates.",
-      "External Call templates.",
-      "Flex templates, general-purpose and invokable from external contexts including custom code."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Las plantillas 'Flex' son de propósito general y pueden invocarse desde contextos externos como código Apex, Visualforce o componentes Lightning."
-  },
-  {
-    "id": 341,
-    "module": "AI Agents",
-    "question": "A new teammate at Coral Cloud Resorts defines \"subagent order management:\" in Agent Script and the parser fails. Which naming rule was violated?",
-    "options": [
-      "Names can't contain spaces; they must start with a letter and use only alphanumerics and underscores (e.g., order_management).",
-      "Subagent names must be wrapped in double quotes when they contain spaces.",
-      "Subagent names must use CamelCase by convention, so OrderManagement is required."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Los nombres de subagentes en Agent Script deben empezar con una letra, contener solo caracteres alfanuméricos o guiones bajos, y no incluir espacios. Se recomienda seguir la convención snake_case."
-  },
-  {
-    "id": 403,
-    "module": "AI Agents",
-    "question": "A logistics company is building an agent to handle delivery address changes. The agent must first validate the customer's order number against an external ERP system, and only after successful validation should it call an existing Apex action that updates the address. The validation step is already configured as a separate action. Which implementation approach should the specialist recommend?",
-    "options": [
-      "Add a new instruction to the agent's global system prompt saying \"after validation, call the address update action\" and rely on the LLM to sequence correctly.",
-      "Create a separate subagent for address updates, pass the validation result as a session variable, and let the second subagent's instructions check the variable before proceeding.",
-      "Within the same action flow that performs validation, add a deterministic conditional step that only invokes the address update Apex action if the validation response contains a success flag."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Implementar un paso condicional determinista asegura que la acción crítica de actualizar solo se invoque tras superar con éxito la etapa de validación."
-  },
-  {
-    "id": 542,
-    "module": "AI Agents",
-    "question": "A development team is building custom actions for their service assistant and needs to understand the essential components of a custom action configuration. Which component should they review to understand what the action actually does when executed?",
-    "options": [
-      "Action Triggers, which define when the action should be invoked during conversations.",
-      "Output Types, which specify the format and structure of data the action returns.",
-      "Instructions, which define how the action should execute and what tasks it performs."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "El campo de Instrucciones (Instructions) es el componente clave que guía al motor de razonamiento sobre qué hace la acción y cuándo utilizarla."
-  },
-  {
-    "id": 680,
-    "module": "AI Agents",
-    "question": "Why should an Agentforce Specialist use filters rather than natural-language instructions to restrict an action until a variable has a required value?",
-    "options": [
-      "Filters are deterministic and consistently enforced",
-      "Filters fine-tune the LLM with the variable value",
-      "Filters bypass Salesforce permissions"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Los filtros aplican condiciones deterministas; las instrucciones en lenguaje natural dependen de la interpretación del modelo."
-  },
-  {
-    "id": 283,
-    "module": "AI Agents",
-    "question": "Universal Containers is interested in using Call Explorer to quickly gain insights from meetings recorded by its sales team. What should the Agentforce Specialist be aware of before enabling this feature?",
-    "options": [
-      "Call Explorer operates independently of Salesforce Knowledge, requiring no prior setup.",
-      "Custom Call Explorer actions need to be built before it can be configured.",
-      "Call Explorer requires the Einstein Conversation Insights permission set to be enabled."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Es necesario asignar el conjunto de permisos de Einstein Conversation Insights a los usuarios para habilitar y usar Call Explorer."
-  },
-  {
-    "id": 433,
-    "module": "Multi-Agent Orchestration",
-    "question": "Nexa Motors operates separate Salesforce orgs for manufacturing and dealership management. A customer validation agent in the manufacturing org must pass a verified vehicle identification number (VIN) to a downstream warranty agent in the dealership org within the same conversation. The VIN must remain unreadable and unmodifiable by the language model. What should the architect implement?",
-    "options": [
-      "Encrypt the VIN using a platform encryption key and store it in a custom label that both agents can reference.",
-      "Store the verified VIN in a session-scoped variable that persists across agent boundaries and is excluded from the LLM's context.",
-      "Transmit the VIN via an outbound REST call to a temporary holding table, then have the downstream agent query the table."
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "A nivel de plataforma, no existe un mecanismo nativo simple para cruzar variables de sesión entre dos organizaciones distintas. La colaboración entre agentes de diferentes entornos se manejaría idealmente mediante el protocolo Agent-to-Agent (A2A)."
-  },
-  {
-    "id": 447,
-    "module": "Prompt Engineering",
-    "question": "The concierge team at Meridian Resorts wants to automatically generate a personalized activity recommendation summary for each guest, based on preferences stored in their Contact record. The summary should appear directly on the Contact record page and nowhere else. Which Salesforce AI capability is most appropriate?",
-    "options": [
-      "Agentforce Builder.",
-      "Einstein Prediction Builder.",
-      "Prompt Builder."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Prompt Builder, a través de plantillas tipo Field Generation o Record Summary, permite generar texto contextualizado a mostrarse directamente en un registro. Es la capacidad de IA ideal para resumir recomendaciones en la interfaz."
-  },
-  {
-    "id": 235,
-    "module": "AI Agents",
-    "question": "An administrator at Universal Containers is setting up a new Sales Development Representative (SDR) Agent. The agent's purpose is to nurture cold leads before connecting them to the assigned sales rep. To ensure the agent has all the necessary access to the leads in the North America sales region, what should the administrator do?",
-    "options": [
-      "Assign the user in the highest-level role within the North America role hierarchy as the SDR Agent User.",
-      "Grant View All record permission of the Lead object to the 'Einstein Agent User' profile.",
-      "Create a criteria-based sharing rule to grant access to targeted lead records to SDR Agent User."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Para dar acceso a registros específicos sin otorgar permisos excesivos, se debe implementar una regla de colaboración basada en criterios (criteria-based sharing rule). Esta regla se debe asignar al usuario del agente."
-  },
-  {
-    "id": 350,
-    "module": "Data 360 Fundamentals",
-    "question": "An admin at Cloud Kicks returns from a 6-month leave and finds \"subagents\" everywhere the org used to say \"topics\". She asks what she must migrate before the next release. What should the Agentforce Specialist answer?",
-    "options": [
-      "Nothing — topics were renamed to subagents in April 2026 with no functional change; existing configuration keeps working.",
-      "Subagents are a new feature replacing topics; all topics must be rebuilt as subagents manually.",
-      "The rename only applies to the legacy builder; the new builder still uses topics."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "El cambio de 'topics' a 'subagents' es solo una actualización de terminología y no requiere ninguna migración funcional. Las configuraciones existentes seguirán operando con normalidad."
-  },
-  {
-    "id": 476,
-    "module": "Governance and Observability",
-    "question": "Summit Search & Rescue uses an AI dispatcher to coordinate emergency responses. The safety board requires a complete, timestamped record of every decision the dispatcher makes, including which rescue teams were considered, what factors influenced the choice, and any error messages. Which Agentforce feature provides this level of granular, turn-by-turn forensic data?",
-    "options": [
-      "Agentforce Session Tracing",
-      "Agentforce Health Monitor",
-      "Agentforce Optimization"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Agentforce Session Tracing captura un registro detallado de las interacciones, incluyendo decisiones, acciones y errores turno por turno, ideal para análisis forense."
-  },
-  {
-    "id": 395,
-    "module": "AI Agents",
-    "question": "A support team is building an Omni-Flow to route incoming chat messages from a retail website to live agents after the automated agent cannot resolve the issue. Which Omni-Flow element should they use to assign the conversation to an available agent based on skills and capacity?",
-    "options": [
-      "Route Work",
-      "Allocate to Agent",
-      "Send to Queue"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "En Omni-Channel Flow, la acción 'Route Work' es la responsable de evaluar habilidades y capacidad disponible antes de asignar la conversación a un agente."
-  },
-  {
-    "id": 220,
-    "module": "Prompt Engineering",
-    "question": "An Agentforce Specialist needs to create a prompt template that extracts the customer's name, phone number, and case number from a block of text, and nothing else. How should the Agentforce Specialist structure the prompt to ensure the large language model (LLM) doesn't include extra conversation or text?",
-    "options": [
-      "Ask the LLM to extract and only output the important information in the text.",
-      "Use well-defined output instructions and provide desired output examples.",
-      "Ensure in the prompt that the LLM has been told to only use name value pairs in the response."
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "Para garantizar que el LLM extraiga información precisa sin añadir texto extra, se deben proporcionar instrucciones de salida claras y ejemplos del formato esperado. Esto guía al modelo para devolver únicamente datos estructurados."
-  },
-  {
-    "id": 534,
-    "module": "Prompt Engineering",
-    "question": "A consultant is designing a Flex prompt template for a customer service assistant that handles technical product questions. What prompt design practice should they prioritize?",
-    "options": [
-      "Ground the template with relevant product data from a retriever and store responses in a custom field for quality tracking.",
-      "Include comprehensive technical specifications and detailed response examples covering all possible product scenarios.",
-      "Assign the language model a specific role like \"senior product specialist\" and provide relevant contextual information."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "La mejor práctica en el diseño de prompts es asignar al modelo un rol específico (persona) junto con el contexto relevante para guiar su comportamiento."
-  },
-  {
-    "id": 480,
-    "module": "Governance and Observability",
-    "question": "After three months of operation, the customer experience director at SilverPeak Airlines wants a detailed performance review of the airline's Agentforce booking support agent. The team needs to examine aggregated metrics — including how often sessions escalate to human agents, which topics have the lowest resolution rates, and average session length — to determine where agent improvements should be prioritized. Which native Salesforce capability should the Agentforce Specialist use to surface these insights?",
-    "options": [
-      "Einstein Trust Layer compliance reports, filtering session logs by data category to identify which agent responses triggered security policy violations during the review period.",
-      "Agentforce Observability, using Agent Analytics dashboards combined with the Session Tracing Data Model to review aggregated performance metrics and investigate specific underperforming interactions.",
-      "CRM Analytics Studio, building a custom dataset from raw Salesforce object exports to calculate escalation frequency and average session duration across all agent conversations."
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "Agentforce Observability, a través de sus dashboards de Agent Analytics y el Session Tracing, permite revisar métricas agregadas e investigar interacciones de bajo rendimiento."
-  },
-  {
-    "question": "Coral Cloud Resorts needs to ensure its booking agent executes actions in a specific sequence: first retrieve available sessions, then verify customer eligibility, and finally create the booking. The current implementation allows the LLM to execute these actions in any order, causing booking failures. Which approach should an Agentforce Specialist implement?",
-    "options": [
-      "Write comprehensive topic instructions detailing the exact sequence of actions using numbered steps and explicit ordering requirements for the reasoning engine to follow.",
-      "Create custom variables that store completion status for each step, then implement conditional filters on subsequent actions requiring previous variables to be populated, ensuring deterministic execution order.",
-      "Configure topic, classification description, and action instructions with priority levels and sequence indicators to guide the reasoning engine in selecting the correct action order automatically."
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "module": "AI Agents",
-    "explanation": "Para asegurar una ejecución determinista y secuencial, se deben crear variables personalizadas para el estado de cada paso y aplicar filtros condicionales en las siguientes acciones. Esto evita que el LLM altere el orden de ejecución.",
-    "id": 211
-  },
-  {
-    "id": 674,
-    "module": "Governance and Observability",
-    "question": "A production session is still being processed, but an administrator needs to debug it immediately. Which view is available without waiting for intent processing?",
-    "options": [
-      "The Trace tab",
-      "Processed Sessions quality score",
-      "The weekly intent cluster"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Trace está disponible inmediatamente, incluso para sesiones no procesadas, y presenta los pasos de ejecución en orden temporal."
-  },
-  {
-    "question": "Universal Containers (UC) uses standard Service AI Grounding. UC created a custom rich text field to be used with Service AI Grounding. What should UC consider when using standard Service AI Grounding?",
-    "options": [
-      "Service AI Grounding only works with Case and Knowledge objects.",
-      "Service AI Grounding only supports String and Text Area type fields.",
-      "Service AI Grounding visibility works in system mode."
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "module": "AI Agents",
-    "explanation": "Service AI Grounding solo soporta campos de tipo String y Text Area. Los campos Rich Text no son compatibles con esta funcionalidad.",
-    "id": 186
+    "explanation": "En Flow se añade una acción de la categoría Prompt Template, que requiere el permission set Prompt Template User y una versión activa de la plantilla."
   },
   {
     "id": 625,
@@ -686,144 +154,676 @@
     "explanation": "El 'section-aware chunking' divide los documentos basándose en encabezados lógicos, preservando la integridad contextual en documentos estructurados como HTML."
   },
   {
-    "id": 616,
+    "id": 409,
     "module": "Data 360 Fundamentals",
-    "question": "In a Knowledge-based data library configuration, what is the fundamental difference between identifying fields and content fields?",
+    "question": "A specialist tests an agent connected to a data library. The agent retrieves the correct information but presents it as raw XML markup instead of natural, grammatically correct sentences. Which quality evaluation metric would score poorly in this scenario?",
     "options": [
-      "Identifying fields help locate relevant knowledge articles while content fields provide detailed information for AI responses.",
-      "Identifying fields categorize articles for indexing while content fields provide brief summaries for display.",
-      "Identifying fields highlight key terms for relevance scoring while content fields store the full article text."
+      "Completeness",
+      "Conciseness",
+      "Coherence"
     ],
     "correctAnswers": [
-      0
+      2
     ],
-    "explanation": "Los 'identifying fields' (como título o palabras clave) ayudan a ubicar el artículo, mientras que los 'content fields' proveen el texto completo para fundamentar la respuesta."
+    "explanation": "La coherencia mide si la respuesta fluye naturalmente con una estructura y gramática lógicas; una salida de texto en bruto fallaría estrepitosamente aquí."
   },
   {
-    "id": 502,
-    "module": "Data 360 Fundamentals",
-    "question": "A company configured PDF file ingestion in Data Cloud with all required fields, created mapping and search index, and is now setting up an individual retriever. They notice a required field is missing from the retriever's available fields. How should they resolve this?",
-    "options": [
-      "Update the default retriever.",
-      "Update the search index to include the desired field, making it available to the retriever.",
-      "Create a new custom Data Cloud object."
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "Si falta un campo requerido, se debe actualizar el índice de búsqueda (search index) para incluirlo, poniéndolo a disposición del retriever."
-  },
-  {
-    "id": 609,
+    "id": 334,
     "module": "AI Agents",
-    "question": "Enterprise Sales Corp wants to implement AI capabilities that help sales representatives achieve their targets by providing AI-generated action plans with recommended steps for winning deals. Which feature addresses this requirement?",
+    "question": "Sunrays Limited wants its agent to compute an order total with 19% tax directly in Agent Script deterministic logic: total = @variables.subtotal * 1.19. The expression fails. What should the Agentforce Specialist recommend?",
     "options": [
-      "Create Close Plan.",
-      "\"Generate Account Strategy\".",
-      "Identify Similar Opportunities."
+      "Add parentheses around the multiplication so the parser accepts it.",
+      "Use the built-in @utils.calculate utility for arithmetic operations.",
+      "Delegate the calculation to a Flow or Apex action, because Agent Script arithmetic only supports + and - (no *, / or %)."
     ],
     "correctAnswers": [
-      0
+      2
     ],
-    "explanation": "La función 'Create Close Plan' genera un plan de acción para cerrar oportunidades. Esta característica dependía de Einstein Activity Capture, el cual está siendo retirado."
+    "explanation": "Agent Script solo soporta operaciones matemáticas básicas de suma y resta. Para cálculos complejos como multiplicación o división, se debe delegar la operación a un Flow o a una acción de Apex."
   },
   {
-    "id": 316,
-    "module": "Prompt Engineering",
-    "question": "Universal Containers (UC) is using Einstein Generative AI to generate an account summary. UC aims to ensure the content is safe and inclusive, utilizing the Einstein Trust Layer's toxicity scoring to assess the content's safety level. What does a safety category score of 1 indicate in the Einstein Generative Toxicity Score?",
+    "question": "Universal Containers (UC) is looking to improve its sales team's productivity by providing real-time insights and recommendations during customer interactions. Why should UC consider using Agentforce Sales Agent?",
     "options": [
-      "Not safe",
-      "Safe",
-      "Moderately safe"
+      "To track customer interactions for future analysis",
+      "To automate the entire sales process for maximum efficiency",
+      "To streamline the sales process and increase conversion rates"
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "module": "AI Agents",
+    "explanation": "Agentforce Sales Agent agiliza el proceso de ventas al proveer insights en tiempo real para aumentar las tasas de conversión durante las interacciones.",
+    "id": 151
+  },
+  {
+    "question": "Universal Containers (UC) wants to connect an Agentforce Service Agent to a Slack channel for employee use. Which step should an Agentforce Specialist take to connect the agent with a Slack channel?",
+    "options": [
+      "Create an Omni-Channel flow and connection between Salesforce and the Slack workspace.",
+      "Create a connection between Salesforce and the Slack workspace.",
+      "Create an embedded service deployment and connection between Salesforce and the Slack workspace."
     ],
     "correctAnswers": [
       1
     ],
-    "explanation": "Una puntuación de toxicidad de 1 significa que el contenido evaluado es completamente seguro y apropiado."
-  },
-  {
-    "id": 249,
     "module": "Testing, Deployment, and Maintenance",
-    "question": "An Agentforce Specialist wants to troubleshoot their Agent's performance. Where should the Agentforce Specialist go to access all user interactions with the Agent, including Agent errors, incorrectly triggered actions, and incomplete plans?",
-    "options": [
-      "Event Logs",
-      "Agent Settings",
-      "Plan Canvas"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Event Logs es la herramienta adecuada para revisar detalles de ejecución y hacer troubleshooting del rendimiento del agente. Proporciona información sobre interacciones, errores y acciones activadas."
+    "explanation": "El paso previo fundamental para conectar un agente de Agentforce a Slack es crear una conexión entre los espacios de trabajo de Salesforce y Slack. Esto habilita la interacción del agente con los usuarios a través de los canales.",
+    "id": 203
   },
   {
-    "id": 239,
+    "id": 572,
     "module": "Prompt Engineering",
-    "question": "An Agentforce Specialist is creating a prompt template to assist support reps in drafting responses to customer complaints. To ensure the responses are empathetic and helpful, what is a key element to include in the prompt template?",
+    "question": "A specialist created a Field Generation prompt template. What should they do to expose the template to users?",
     "options": [
-      "direct instruction to the large language model (LLM) to role-play as a character",
-      "list of keywords related to customer complaints",
-      "The entire history of the customer's previous interactions with the company"
+      "Use a screen flow to display the template.",
+      "Call the template using an autolaunched flow.",
+      "Associate the template with the form field on the Lightning page for real-time suggestions."
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "La plantilla de Field Generation debe asociarse directamente con el campo en la página Lightning. De esta manera, el usuario verá la sugerencia generada por IA en tiempo real."
+  },
+  {
+    "id": 332,
+    "module": "AI Agents",
+    "question": "Cloud Kicks wrote the following declaration in Agent Script: \"is_vip: mutable boolean = false\". The compiler rejects the line. Which change fixes the error?",
+    "options": [
+      "Capitalize the boolean: is_vip: mutable boolean = False.",
+      "Wrap the value in quotes: \"false\".",
+      "Change the type keyword from boolean to bool."
     ],
     "correctAnswers": [
       0
     ],
-    "explanation": "Usar la técnica de 'Role-Playing' instruye al LLM a adoptar un personaje específico. Así, la IA puede actuar como un representante empático al responder quejas de clientes."
+    "explanation": "En Agent Script, los booleanos deben escribirse con mayúscula inicial (True/False) siguiendo el estilo de Python. Escribir 'false' en minúscula genera un error de sintaxis."
+  },
+  {
+    "id": 693,
+    "module": "Data 360 Fundamentals",
+    "question": "A Knowledge Answers custom retriever returns relevant chunks but omits `SourceRecordId`. What is a likely consequence?",
+    "options": [
+      "The search index automatically changes to keyword-only search",
+      "Documents can be merged or overwritten incorrectly and citations or access checks can fail",
+      "The agent receives unrestricted access to every article"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Sin `SourceRecordId`, el posprocesamiento puede tratar varios documentos como uno, perder campos y afectar citas y controles de acceso."
+  },
+  {
+    "id": 525,
+    "module": "Testing, Deployment, and Maintenance",
+    "question": "A company needs to validate their assistant's responses across hundreds of test scenarios before deployment to ensure consistent quality. Which Testing Center approach supports this requirement?",
+    "options": [
+      "Upload a structured CSV with test cases and expected outcomes to run batch validation.",
+      "Deploy to a pilot user group and collect feedback on response quality before full rollout.",
+      "Manually test representative scenarios in Agentforce Builder until responses appear correct."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "El Centro de Pruebas (Testing Center) permite cargar un CSV estructurado para validar de forma escalable cientos de escenarios de prueba antes del despliegue."
+  },
+  {
+    "id": 227,
+    "module": "Testing, Deployment, and Maintenance",
+    "question": "An administrator at Universal Containers has successfully deployed a new agent from a sandbox to production using a change set. The agent uses a prompt template that invokes a Salesforce flow to perform a complex calculation. In production, when users interact with the agent, it fails with an error message every time the flow is supposed to run. The flow was included in the change set and is present in production. What is the most likely cause of this issue?",
+    "options": [
+      "The change set did not include the dependent Apex classes for the flow.",
+      "The flow was not manually activated in the production org after the deployment.",
+      "The user in production does not have permission to run the flow."
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Los flujos desplegados mediante Change Sets llegan a Producción en estado inactivo por defecto. El administrador debe activar el flujo manualmente para que el agente pueda ejecutarlo sin errores."
+  },
+  {
+    "question": "Universal Containers (UC) is implementing Agentforce Service Agent on Email. UC made an email template and now needs to connect it to a Service Agent. What should an Agentforce Specialist recommend?",
+    "options": [
+      "Create an Omni-Channel flow to point to an email template.",
+      "No action needed; the Service Agent connects automatically.",
+      "Create an Email Configuration for the Service Agent."
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "module": "AI Agents",
+    "explanation": "Se debe crear una Email Configuration para vincular un template de correo con el Service Agent. Esto establece la conexión necesaria entre el canal y el agente.",
+    "id": 188
+  },
+  {
+    "id": 585,
+    "module": "Data 360 Fundamentals",
+    "question": "A travel company wants their agent to handle customer queries that frequently include misspellings of destination names and package titles. Which search approach should the specialist implement?",
+    "options": [
+      "Keyword search, which relies on exact matches and fails with misspellings.",
+      "Hybrid search — the misspelling handling comes specifically from the vector component.",
+      "Vector search, which finds semantically similar content even with misspellings by using text embeddings."
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "La búsqueda vectorial (Vector search) utiliza embeddings para encontrar contenido semánticamente similar, incluso si existen errores ortográficos. Una búsqueda por palabras clave fallaría en estos casos al requerir coincidencias exactas."
+  },
+  {
+    "question": "Universal Containers (UC) uses standard Service AI Grounding. UC created a custom rich text field to be used with Service AI Grounding. What should UC consider when using standard Service AI Grounding?",
+    "options": [
+      "Service AI Grounding only works with Case and Knowledge objects.",
+      "Service AI Grounding visibility works in system mode.",
+      "Service AI Grounding only supports String and Text Area type fields."
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "module": "AI Agents",
+    "explanation": "Service AI Grounding solo soporta campos de tipo String y Text Area. Los campos Rich Text no son compatibles con esta funcionalidad.",
+    "id": 186
+  },
+  {
+    "id": 388,
+    "module": "Prompt Engineering",
+    "question": "An airline's customer service team needs a Flex prompt template to generate post-call summaries for baggage issue cases. The summary must follow a strict four-part format: \"Problem,\" \"Actions Taken,\" \"Resolution,\" and \"Next Steps.\" If no next step exists, the summary must state \"No further action needed.\" Which approach ensures the language model consistently produces this exact structure?",
+    "options": [
+      "Include explicit section headings and conditional phrasing instructions in the prompt's \"Format\" and \"Constraints\" sections.",
+      "Use a prompt-triggered flow to parse the raw LLM output and then reformat it using Apex string manipulation.",
+      "Apply chain-of-thought reasoning with a step that first outlines the four headings, then fills content beneath each."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Usar explícitamente secciones en 'Format' y reglas condicionales en 'Constraints' (patrón RTCCF) obliga al modelo a generar exactamente la estructura deseada."
+  },
+  {
+    "id": 41,
+    "module": "Testing, Deployment, and Maintenance",
+    "question": "Universal Containers (UC) wants to ensure the effectiveness, reliability, and trust of its agents prior to deploying them in production. UC would like to efficiently test a large and repeatable number of utterances. What should the Agentforce Specialist recommend?",
+    "options": [
+      "Deploy the agent in a QA sandbox environment and review the Utterance Analysis reports.",
+      "Leverage the Agent Large Language Model (LLM) UI and test with different utterances.",
+      "Create a CSV file with UC's test cases in Agentforce Testing Center using the testing template."
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "Use un archivo CSV con casos de prueba en Agentforce Testing Center para pruebas eficientes y repetibles."
+  },
+  {
+    "id": 33,
+    "module": "Data 360 Fundamentals",
+    "question": "Which scenario best demonstrates when an Agentforce Data Library is most useful for improving an AI agent's response accuracy?",
+    "options": [
+      "When data is being retrieved from Snowflake using zero-copy for vectorization and retrieval.",
+      "When the AI agent must provide answers based on a curated set of policy documents that are stored, regularly updated, and indexed in the data library.",
+      "When the AI agent needs to combine data from disparate sources based on mutually common data."
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Data Library es ideal para documentos de políticas curados e indexados para grounding."
+  },
+  {
+    "id": 301,
+    "module": "Prompt Engineering",
+    "question": "Universal Containers needs its sales reps to be able to only execute prompt templates. What should the company use to achieve this requirement?",
+    "options": [
+      "Prompt Execute Template permission set",
+      "Prompt Template User permission set",
+      "Prompt Template Manager permission set"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "El conjunto de permisos 'Prompt Template User' permite invocar y ejecutar las plantillas sin otorgar permisos para crearlas o modificarlas."
+  },
+  {
+    "id": 338,
+    "module": "AI Agents",
+    "question": "A developer at Cloud Kicks writes the line \"Apologize for the delay.\" directly inside a deterministic instructions:-> block and the script fails to parse. Why?",
+    "options": [
+      "Natural-language prompt text inside logic blocks must be prefixed with the pipe character: | Apologize for the delay.",
+      "Apologies require the @utils.say utility.",
+      "Free text must be wrapped in double quotes inside logic blocks."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "En Agent Script, el texto de instrucción en lenguaje natural dirigido al LLM debe ir precedido por el carácter tubería '|'. Mezclar texto libre sin este prefijo en bloques deterministas causará errores de sintaxis."
+  },
+  {
+    "module": "Data 360 Fundamentals",
+    "question": "Universal Containers has grounded a prompt template with a related list. During user acceptance testing (UAT), users are not getting the correct responses. What is the most likely cause?",
+    "options": [
+      "The related list is not configured in Data 360.",
+      "The related list is not on the parent object's page layout.",
+      "The related list merge field is not supported in this type of prompt template."
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Para que las listas relacionadas funcionen en un prompt template, deben estar visibles en el diseño de página (page layout) del objeto principal.",
+    "id": 136
+  },
+  {
+    "id": 670,
+    "module": "Testing, Deployment, and Maintenance",
+    "question": "A team wants to determine whether an agent completes a customer goal correctly across a five-turn exchange. Which Testing Center scope is appropriate?",
+    "options": [
+      "Conversation-level testing",
+      "Turn-level testing",
+      "Prompt preview only"
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Conversation-level evalúa una conversación completa de varios turnos; turn-level aísla una única respuesta."
+  },
+  {
+    "id": 66,
+    "module": "Prompt Engineering",
+    "question": "An Agentforce wants to ground a new prompt template with the User related list. What should the Agentforce Specialist consider?",
+    "options": [
+      "The User related list should have View All access.",
+      "The User related list needs to be included on the record page.",
+      "The User related list is not supported in prompt templates."
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "La lista relacionada del objeto User no está soportada para grounding en prompt templates debido a restricciones de seguridad."
+  },
+  {
+    "id": 419,
+    "module": "AI Agents",
+    "question": "A logistics company built a custom Apex action that an employee agent calls to fetch real-time shipment tracking from an external carrier API. The Apex method uses UserInfo.getSessionId() to authenticate the callout. The callout works when tested in the UI but fails silently when the agent triggers it. What is the best practice fix?",
+    "options": [
+      "Add `with sharing` to the Apex class to ensure the agent's session has proper permissions.",
+      "Replace the session ID retrieval with a Named Credential configured for the external API.",
+      "Store the session ID in a custom label and reference it in the Apex callout."
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Las credenciales nombradas (Named Credentials) son la mejor práctica para autenticar llamadas externas en Salesforce. Gestionan la seguridad de forma confiable, a diferencia de `UserInfo.getSessionId()`."
+  },
+  {
+    "id": 97,
+    "module": "AI Agents",
+    "question": "Universal Containers (UC) recently rolled out Einstein Generative Al capabilities and has created a custom prompt to summarize case records. Users have reported that the case summaries generated are not returning the appropriate information. What is a possible explanation for the poor prompt performance?",
+    "options": [
+      "The data being used for grounding Is incorrect or incomplete.",
+      "The prompt template version is incompatible with the chosen LLM.",
+      "The Einstein Trust Layer is incorrectly configured."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Si el prompt no devuelve información adecuada, es posible que los datos utilizados para el grounding sean incorrectos o incompletos."
+  },
+  {
+    "id": 445,
+    "module": "AI Agents",
+    "question": "BrightPath Education is building a custom agent and has developed an Apex action that accepts a collection of course names as an input parameter (a list of strings). The Agentforce Specialist needs to correctly define this input in the action's metadata so the reasoning engine can pass the list accurately. Which `complex_data_type_name` should be specified for this input?",
+    "options": [
+      "`apex__String`",
+      "`lightning__textType`",
+      "`apex__StringList`"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "En la configuración de metadatos de Agentforce, una lista de cadenas de texto de Apex se mapea al tipo `lightning__textType`. Opciones como `apex__StringList` no son válidas en este esquema."
+  },
+  {
+    "id": 337,
+    "module": "AI Agents",
+    "question": "Sunrays Limited runs the action get_order and needs to store the returned status in a variable for later guard conditions. Which Agent Script construct is correct?",
+    "options": [
+      "run @actions.get_order ... set @variables.order_status = @outputs.status",
+      "run @actions.get_order ... @utils.setVariables with order_status extracted from the response",
+      "run @actions.get_order ... set @variables.order_status = @inputs.status"
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Los resultados de una acción se capturan utilizando @outputs seguido del nombre del campo. La utilidad @utils.setVariables se usa para que el LLM extraiga valores de la conversación, no de las respuestas de acciones."
+  },
+  {
+    "id": 349,
+    "module": "AI Agents",
+    "question": "Universal Containers has admins who prefer clicks and developers who prefer code working on the same agent. Which Agentforce Builder capability supports both profiles without duplicating work?",
+    "options": [
+      "Agentforce Builder offers three synchronized views of the same agent: document view, low-code canvas view, and script view (Agent Script).",
+      "Install both the legacy Agent Builder for admins and a separate IDE product for developers.",
+      "Only the script view allows editing; the other views are read-only previews."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "El Agentforce Builder proporciona tres vistas sincronizadas del mismo agente: documento, lienzo visual y script de código. Esto permite a administradores y desarrolladores trabajar juntos en la herramienta de su preferencia."
+  },
+  {
+    "question": "Which scenario best illustrates the use of Model Context Protocol (MCP) in an enterprise AI deployment?",
+    "options": [
+      "A legal assistant agent using MCP to dynamically find a document classification API to analyze case files",
+      "A customer service agent engaging another agent in real-time conversation to resolve tickets",
+      "A sales agent discovering other agents' capabilities using Agent Cards"
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "module": "Multi-Agent Orchestration",
+    "explanation": "MCP se utiliza principalmente para que un agente descubra y se conecte a herramientas y APIs externas, como una de clasificación de documentos. La colaboración entre agentes corresponde al protocolo A2A.",
+    "id": 197
+  },
+  {
+    "id": 358,
+    "module": "Prompt Engineering",
+    "question": "A service manager at Sunrays Limited asks for the agent's escalation rate to humans, average session duration, and the topics with the worst resolution rates. Which solution provides these metrics?",
+    "options": [
+      "The Einstein Trust Layer Audit Trail filtered by session.",
+      "Agentforce Observability: Agent Analytics dashboards built on the Session Tracing Data Model.",
+      "The Salesforce Optimizer report for agents."
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Las métricas conversacionales agregadas como tasas de escalación y duraciones de sesión se analizan a través de los tableros de Agent Analytics. Estos se construyen utilizando la información almacenada en el STDM."
+  },
+  {
+    "id": 257,
+    "module": "AI Agents",
+    "question": "A customer service representative is looking at a custom object that stores travel information. They recently received a weather alert and now need to cancel flights for the customers that are related to this Itinerary. The representative needs to review the Knowledge articles about canceling and rebooking the customer flights. Which Agentforce capability helps the representative accomplish this?",
+    "options": [
+      "Execute tasks based on available actions, answering questions using information from accessible Knowledge articles.",
+      "Invoke a flow which makes a call to external data to create a Knowledge article.",
+      "Generate Knowledge article based off the prompts that the agent enters to create steps to cancel flights."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Agentforce permite ejecutar tareas basadas en acciones y simultáneamente responder preguntas usando artículos de Knowledge. Esto combina la resolución del caso con la recuperación de información aprobada."
+  },
+  {
+    "id": 666,
+    "module": "Data 360 Fundamentals",
+    "question": "When files are uploaded to an Agentforce Data Library and the library is configured, what happens to make those files usable for AI retrieval?",
+    "options": [
+      "The files are indexed into Data 360, making them searchable and accessible for AI queries.",
+      "The files are stored in Salesforce File Storage at a specified location.",
+      "The files are compressed and archived in a system-defined location."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Cuando se suben archivos a la Agentforce Data Library, estos se indexan en Data 360 para hacerlos buscables y accesibles para consultas de IA. El simple almacenamiento de archivos no es suficiente para la generación aumentada por recuperación (RAG)."
+  },
+  {
+    "id": 476,
+    "module": "Governance and Observability",
+    "question": "Summit Search & Rescue uses an AI dispatcher to coordinate emergency responses. The safety board requires a complete, timestamped record of every decision the dispatcher makes, including which rescue teams were considered, what factors influenced the choice, and any error messages. Which Agentforce feature provides this level of granular, turn-by-turn forensic data?",
+    "options": [
+      "Agentforce Health Monitor",
+      "Agentforce Optimization",
+      "Agentforce Session Tracing"
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "Agentforce Session Tracing captura un registro detallado de las interacciones, incluyendo decisiones, acciones y errores turno por turno, ideal para análisis forense."
+  },
+  {
+    "id": 297,
+    "module": "AI Agents",
+    "question": "Universal Containers has implemented an agent that answers questions based on Knowledge articles. Which topic and Agent Action will be shown in the Agent Builder?",
+    "options": [
+      "General FAQ topic and Answers Questions with Knowledge Action.",
+      "General Q&A topic and Knowledge Article Answers action.",
+      "General CRM topic and Answers Questions with LLM Action."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "El tema 'Preguntas frecuentes generales' y la acción 'Responder preguntas con conocimiento' forman la configuración estándar para este caso."
+  },
+  {
+    "id": 260,
+    "module": "Prompt Engineering",
+    "question": "Universal Containers wants to implement a solution in Salesforce with a custom UX that allows users to enter a sales order number. Subsequently, the system will invoke a custom prompt template to create and display a summary of the sales order header and sales order details. Which solution should an Agentforce Specialist implement to meet this requirement?",
+    "options": [
+      "Create a screen flow to collect the sales order number and invoke the prompt template using the standard \"Prompt Template\" flow action.",
+      "Create an autolaunched flow and invoke the prompt template using the standard \"Prompt Template\" flow action.",
+      "Create a template-triggered prompt flow and invoke the prompt template using the standard \"Prompt Template\" flow action."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Un flujo de pantalla (Screen flow) proporciona la interfaz para recopilar el número de orden y puede invocar la plantilla de prompt. Esta es la solución ideal para interactuar con Agentforce dentro de un flujo."
+  },
+  {
+    "id": 620,
+    "module": "Prompt Engineering",
+    "question": "Manufacturing Corp recently deployed Einstein AI capabilities and created a custom prompt to generate production summaries from manufacturing records. Users report that the generated summaries are inaccurate and miss critical information. What is the most likely cause of this poor AI performance?",
+    "options": [
+      "The prompt template version is not compatible with the selected language model.",
+      "The grounding data sources are incomplete or contain inaccurate information.",
+      "The Einstein Trust Layer configuration has incorrect security settings."
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "La causa más probable de respuestas incorrectas es que los datos de fundamentación (grounding) estén incompletos o contengan información inexacta."
+  },
+  {
+    "id": 480,
+    "module": "Governance and Observability",
+    "question": "After three months of operation, the customer experience director at SilverPeak Airlines wants a detailed performance review of the airline's Agentforce booking support agent. The team needs to examine aggregated metrics — including how often sessions escalate to human agents, which topics have the lowest resolution rates, and average session length — to determine where agent improvements should be prioritized. Which native Salesforce capability should the Agentforce Specialist use to surface these insights?",
+    "options": [
+      "Agentforce Observability, using Agent Analytics dashboards combined with the Session Tracing Data Model to review aggregated performance metrics and investigate specific underperforming interactions.",
+      "Einstein Trust Layer compliance reports, filtering session logs by data category to identify which agent responses triggered security policy violations during the review period.",
+      "CRM Analytics Studio, building a custom dataset from raw Salesforce object exports to calculate escalation frequency and average session duration across all agent conversations."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Agentforce Observability, a través de sus dashboards de Agent Analytics y el Session Tracing, permite revisar métricas agregadas e investigar interacciones de bajo rendimiento."
+  },
+  {
+    "id": 293,
+    "module": "AI Agents",
+    "question": "Universal Containers (UC) would like to implement the Sales Development Representative (SDR) Agent. Which channel consideration should UC be aware of while implementing it?",
+    "options": [
+      "SDR Agent only works in the Email channel.",
+      "SDR Agent must be deployed in the Messaging channel.",
+      "SDR Agent must also be deployed on the company website."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "El agente SDR (hoy Agentforce Engagement) envía su outreach por email; el canal soportado es solo Outbound email."
+  },
+  {
+    "id": 674,
+    "module": "Governance and Observability",
+    "question": "A production session is still being processed, but an administrator needs to debug it immediately. Which view is available without waiting for intent processing?",
+    "options": [
+      "Processed Sessions quality score",
+      "The Trace tab",
+      "The weekly intent cluster"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Trace está disponible inmediatamente, incluso para sesiones no procesadas, y presenta los pasos de ejecución en orden temporal."
+  },
+  {
+    "id": 605,
+    "module": "AI Agents",
+    "question": "Customer Service Solutions wants to route SMS text messages from their AI Service Agent to human service representatives when escalation is needed. Which routing channel should be configured in the flow for proper SMS routing?",
+    "options": [
+      "Messaging.",
+      "Live Agent.",
+      "\"Digital Channels\"."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "El canal de enrutamiento 'Messaging' es el encargado de gestionar mensajes de texto SMS y otras plataformas de chat. Es necesario configurarlo en el flujo para derivar las consultas al personal humano adecuadamente."
+  },
+  {
+    "id": 527,
+    "module": "Data 360 Fundamentals",
+    "question": "A company uses a file-based data library and custom prompts to support AI-driven training content. Users report that the AI frequently returns outdated documents that are no longer relevant. What corrective action should they implement to improve content recency?",
+    "options": [
+      "Configure a custom retriever with filter conditions limiting retrieval to documents updated within a recent timeframe.",
+      "Continue using the default retriever without filters.",
+      "Switch from file uploads to a Knowledge-based data library."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Configurar un 'custom retriever' con filtros de fecha asegura que solo se recuperen documentos actualizados y relevantes."
+  },
+  {
+    "id": 386,
+    "module": "Data 360 Fundamentals",
+    "question": "A logistics company wants to upload several warehouse safety manuals (PDFs) to a new Agentforce Data Library. They plan to use advanced processing with Intelligent Context to optimize chunking and parsing based on document layout. How should they proceed to let the system first determine the optimal indexing configuration before processing the full document set?",
+    "options": [
+      "Upload a small sample of PDFs (the Intelligent Context workspace accepts up to five files of up to 10 MB each) so the system can analyze structure and recommend chunk size, overlap, and parsing strategy.",
+      "Manually enable \"Intelligent Context\" in the library settings before uploading any files.",
+      "Upload all PDFs (any size) at once; the system will automatically detect and apply optimal indexing as a background job."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Intelligent Context analiza primero una muestra pequeña (hasta 5 archivos de 10 MB en su workspace) y recomienda la configuración de indexación. Una Data Library admite texto/HTML de hasta 4 MB y PDF de hasta 100 MB."
+  },
+  {
+    "id": 612,
+    "module": "Data 360 Fundamentals",
+    "question": "Global Financial Services wants to restrict which Knowledge articles their AI agent can access when using the Answer Questions with Knowledge action. How should Global Financial Services implement this restriction?",
+    "options": [
+      "Assign Data Categories to Knowledge articles and configure Data Category filters in the Agent's Data Library.",
+      "Create custom field filters on the Knowledge object within the Data Library Retriever settings.",
+      "Add scope instructions to the agent listing specific permitted article IDs or titles."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "El uso de Data Categories es el método nativo y escalable en Salesforce para clasificar y restringir el acceso a los artículos de Knowledge."
+  },
+  {
+    "id": 494,
+    "module": "AI Agents",
+    "question": "Misty Valley Hemp Farm is building an order tracking agent with two subagents: \"Check Inventory\" and \"Process Refund\". The developer puts refund eligibility logic in the `before_reasoning` block of the refund subagent. When the agent transitions from inventory check to refund, the eligibility logic sometimes runs after the customer has already typed a message, causing a delay. What timing behavior explains this?",
+    "options": [
+      "`before_reasoning` runs at the very start of the next user turn after a transition, not instantly.",
+      "`before_reasoning` only executes when the agent first loads, never on transitions.",
+      "`before_reasoning` runs immediately after the transition but before the LLM processes any response."
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "Tras una transición el control pasa de inmediato al nuevo subagente y before_reasoning se ejecuta antes de que el LLM procese la respuesta. REVISAR en DEV: evidencia parcial."
+  },
+  {
+    "id": 600,
+    "module": "Prompt Engineering",
+    "question": "Before creating a Field Generation prompt template for a specific field, what prerequisite must be verified?",
+    "options": [
+      "The field must be a rich text field with sufficient character capacity.",
+      "The Lightning page containing the field must be using Dynamic Forms to support AI-driven generation.",
+      "The org must be on a minimum API version."
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Antes de asignar una plantilla de Field Generation, la página Lightning correspondiente debe tener habilitado Dynamic Forms. Este es un prerrequisito obligatorio para la generación impulsada por IA en campos."
+  },
+  {
+    "question": "During configuration, Universal Containers (UC) forgot to grant Knowledge access to the Agentforce Service Agent. Which permission must UC add for the agent to interact with Knowledge articles and answer customer questions effectively?",
+    "options": [
+      "Allow View Knowledge and Run Flows",
+      "Access Custom Objects and Manage External Users",
+      "Access Knowledge records and fields, and Allow View Knowledge"
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "module": "Testing, Deployment, and Maintenance",
+    "explanation": "El agente requiere los permisos 'Access Knowledge records and fields' y 'Allow View Knowledge'. Ambos son necesarios para que pueda buscar y leer artículos de la base de conocimiento de forma efectiva.",
+    "id": 213
+  },
+  {
+    "id": 171,
+    "module": "Prompt Engineering",
+    "question": "Universal Containers has a requirement to provide a sales summary for its sales reps who are using Employee Agents, but they are not happy with the default answer. Which best practice should the AgentForce Specialist recommend?",
+    "options": [
+      "Create a Record Summary custom prompt template.",
+      "Create a Knowledge Answer custom prompt template.",
+      "Update the standard record summary action."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Crear un Record Summary prompt template personalizado es la mejor práctica para ajustar resúmenes de datos estructurados. Esto permite adaptar la terminología y el formato a las necesidades de la empresa sin afectar acciones globales."
   },
   {
     "id": 675,
     "module": "Governance and Observability",
     "question": "Which Agentforce capability records every turn, reasoning step, action, and message so that downstream observability tools have detailed telemetry?",
     "options": [
-      "Agentforce Session Tracing",
       "Prompt Template Audit History",
+      "Agentforce Session Tracing",
       "Apex Debug Logs"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Session Tracing captura la telemetría detallada de las sesiones que utilizan Analytics y Optimization."
-  },
-  {
-    "id": 434,
-    "module": "Multi-Agent Orchestration",
-    "question": "CityMed Healthcare uses an external AI agent for patient intake scheduling and an Agentforce agent for prescription renewals. They want the scheduling agent to automatically alert the prescription agent when a patient completes an intake form. Which standard protocol is specifically built for this kind of cross-platform agent collaboration?",
-    "options": [
-      "gRPC with protocol buffers",
-      "Agent-to-Agent (A2A) protocol",
-      "Advanced Message Queuing Protocol (AMQP)"
     ],
     "correctAnswers": [
       1
     ],
-    "explanation": "Agent-to-Agent (A2A) es el protocolo estándar diseñado para el descubrimiento y delegación de tareas entre agentes de IA en distintas plataformas. Es ideal para la coordinación automatizada entre sistemas."
+    "explanation": "Session Tracing captura la telemetría detallada de las sesiones que utilizan Analytics y Optimization."
+  },
+  {
+    "question": "Universal Containers is building a digital shopping assistant that needs to dynamically generate product recommendations using information from the company's external product recommendation predictive model through APIs. Which Agentforce capability should make it easier for the agent to consume the external product recommendation tool?",
+    "options": [
+      "Hugging Face",
+      "Model Context Protocol (MCP)",
+      "Agent-to-Agent (A2A) protocol"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "module": "Multi-Agent Orchestration",
+    "explanation": "Model Context Protocol (MCP) permite al agente descubrir y usar herramientas y APIs externas dinámicamente. Facilita la integración estandarizada sin necesidad de código personalizado.",
+    "id": 194
   },
   {
     "id": 676,
     "module": "Governance and Observability",
     "question": "An administrator needs a time-ordered forensic record including routing, variable updates, retrieval, action execution, timing, and errors. Which surface provides this information?",
     "options": [
-      "The Trace tab in Agent Optimization",
       "The Analytics overview dashboard",
+      "The Trace tab in Agent Optimization",
       "The Agent Builder preview transcript only"
     ],
     "correctAnswers": [
-      0
+      1
     ],
     "explanation": "Trace muestra cada paso de procesamiento en orden, con duración y texto de error cuando corresponde."
   },
   {
-    "id": 319,
+    "id": 682,
     "module": "AI Agents",
-    "question": "An Agentforce created a custom Agent action, but it is not being picked up by the planner service in the correct order. Which adjustment should the Al Specialist make in the custom Agent action instructions for the planner service to work as expected?",
+    "question": "An Agent Script uses `@utils.transition to` to move from Billing to Retention. What flow-of-control behavior should the specialist expect?",
     "options": [
-      "Specify the dependent actions with the reference to the action API name.",
-      "Specify the profiles or custom permissions allowed to invoke the action.",
-      "Specify the LLM model provider and version to be used to invoke the action."
+      "Control automatically returns to Billing after Retention responds",
+      "Both subagents continue running in parallel",
+      "The transition is one-way unless the script explicitly transitions back"
     ],
     "correctAnswers": [
-      0
+      2
     ],
-    "explanation": "Es necesario especificar el orden de las dependencias usando los nombres de API para que el servicio de planificación ejecute las acciones en la secuencia correcta."
+    "explanation": "Las transiciones son unidireccionales. Para volver al subagente original debe definirse explícitamente otra transición."
   },
   {
     "id": 552,
@@ -831,11 +831,11 @@
     "question": "A luxury hotel chain is preparing to launch their concierge agent for guest use. What metrics should they prioritize to evaluate the agent's speed, answer quality, and ability to complete guest requests?",
     "options": [
       "Sentiment scores and satisfaction ratings.",
-      "Response latency, answer precision, and request completion rate.",
-      "Conversation duration and message count."
+      "Conversation duration and message count.",
+      "Response latency, answer precision, and request completion rate."
     ],
     "correctAnswers": [
-      1
+      2
     ],
     "explanation": "La latencia de respuesta, la precisión y la tasa de finalización de solicitudes son las métricas más objetivas para evaluar el desempeño de un agente."
   }

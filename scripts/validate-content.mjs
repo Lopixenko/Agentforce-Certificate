@@ -55,7 +55,9 @@ for (const [id, value] of Object.entries(verifiedSources)) {
   }
 }
 
-for (let examNumber = 1; examNumber <= 12; examNumber += 1) {
+const EXAM_COUNT = 7;
+
+for (let examNumber = 1; examNumber <= EXAM_COUNT; examNumber += 1) {
   const file = path.join(root, 'Official-Exams', `${examNumber}.json`);
   const exam = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (exam.length !== 60) throw new Error(`${file}: expected 60 questions, found ${exam.length}`);
@@ -75,4 +77,4 @@ for (let examNumber = 1; examNumber <= 12; examNumber += 1) {
   }
 }
 
-console.log(`Validated ${bank.length} bank questions and 12 aligned practice exams.`);
+console.log(`Validated ${bank.length} bank questions and ${EXAM_COUNT} aligned practice exams.`);

@@ -54,7 +54,11 @@ function takeFromPool(module, count) {
   return selected;
 }
 
-for (let examNumber = 1; examNumber <= 12; examNumber += 1) {
+// 7 exams: every module fits its pool without repeating questions, except
+// Governance and Observability (20 questions for 42 slots).
+const EXAM_COUNT = 7;
+
+for (let examNumber = 1; examNumber <= EXAM_COUNT; examNumber += 1) {
   const selected = Object.entries(blueprint)
     .flatMap(([module, count]) => takeFromPool(module, count));
   const exam = shuffled(selected, 20270000 + examNumber);
@@ -64,4 +68,4 @@ for (let examNumber = 1; examNumber <= 12; examNumber += 1) {
   );
 }
 
-console.log('Generated 12 Spring ’26-aligned practice exams.');
+console.log(`Generated ${EXAM_COUNT} Spring ’26-aligned practice exams.`);
